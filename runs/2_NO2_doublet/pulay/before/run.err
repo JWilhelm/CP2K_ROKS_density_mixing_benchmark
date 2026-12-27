@@ -1,0 +1,62 @@
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+#0  0x7fb773a3fadf in ???
+#0  0x7f7a2143fadf in ???
+#1  0x7fb7835a5d33 in __qs_diis_MOD_qs_diis_b_step
+	at /path/to/folder:282
+#1  0x7f7a30e8cd33 in __qs_diis_MOD_qs_diis_b_step
+	at /path/to/folder:282
+#2  0x7fb783c4b608 in __qs_scf_diagonalization_MOD_do_roks_diag
+	at /path/to/folder:2500
+#2  0x7f7a31532608 in __qs_scf_diagonalization_MOD_do_roks_diag
+	at /path/to/folder:2500
+#3  0x7fb783cca48f in __qs_scf_loop_utils_MOD_qs_scf_new_mos
+	at /path/to/folder:369
+#3  0x7f7a315b148f in __qs_scf_loop_utils_MOD_qs_scf_new_mos
+	at /path/to/folder:369
+#4  0x7fb783c6be75 in __qs_scf_MOD_scf_env_do_scf
+	at /path/to/folder:798
+#5  0x7fb783c7a7fd in __qs_scf_MOD_scf
+	at /path/to/folder:345
+#6  0x7fb78363be01 in __qs_energy_MOD_qs_energies
+	at /path/to/folder:149
+#4  0x7f7a31552e75 in __qs_scf_MOD_scf_env_do_scf
+	at /path/to/folder:798
+#5  0x7f7a315617fd in __qs_scf_MOD_scf
+	at /path/to/folder:345
+#6  0x7f7a30f22e01 in __qs_energy_MOD_qs_energies
+	at /path/to/folder:149
+#7  0x7fb7836adc0f in qs_forces
+	at /path/to/folder:222
+#7  0x7f7a30f94c0f in qs_forces
+	at /path/to/folder:222
+#8  0x7fb78287a18e in __force_env_methods_MOD_force_env_calc_energy_force
+	at /path/to/folder:288
+#8  0x7f7a3016118e in __force_env_methods_MOD_force_env_calc_energy_force
+	at /path/to/folder:288
+#9  0x7fb78585df76 in cp2k_run
+	at /path/to/folder:348
+#10  0x7fb78585fa04 in __cp2k_runs_MOD_run_input
+	at /path/to/folder:969
+#9  0x7f7a33144f76 in cp2k_run
+	at /path/to/folder:348
+#10  0x7f7a33146a04 in __cp2k_runs_MOD_run_input
+	at /path/to/folder:969
+#11  0x4041c3 in cp2k
+	at /path/to/folder:408
+#12  0x4022ee in main
+	at /path/to/folder:44
+#11  0x4041c3 in cp2k
+	at /path/to/folder:408
+#12  0x4022ee in main
+	at /path/to/folder:44
+--------------------------------------------------------------------------
+prterun noticed that process rank 0 with PID 4023050 on node node exited on
+signal 11 (Segmentation fault).
+--------------------------------------------------------------------------

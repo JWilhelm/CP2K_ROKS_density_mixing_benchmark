@@ -1,0 +1,62 @@
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+#0  0x7faf40a3fadf in ???
+#0  0x7f620f83fadf in ???
+#1  0x7faf5044dd33 in __qs_diis_MOD_qs_diis_b_step
+	at /path/to/folder:282
+#1  0x7f621f203d33 in __qs_diis_MOD_qs_diis_b_step
+	at /path/to/folder:282
+#2  0x7faf50af3608 in __qs_scf_diagonalization_MOD_do_roks_diag
+	at /path/to/folder:2500
+#2  0x7f621f8a9608 in __qs_scf_diagonalization_MOD_do_roks_diag
+	at /path/to/folder:2500
+#3  0x7f621f92848f in __qs_scf_loop_utils_MOD_qs_scf_new_mos
+	at /path/to/folder:369
+#3  0x7faf50b7248f in __qs_scf_loop_utils_MOD_qs_scf_new_mos
+	at /path/to/folder:369
+#4  0x7faf50b13e75 in __qs_scf_MOD_scf_env_do_scf
+	at /path/to/folder:798
+#5  0x7faf50b227fd in __qs_scf_MOD_scf
+	at /path/to/folder:345
+#4  0x7f621f8c9e75 in __qs_scf_MOD_scf_env_do_scf
+	at /path/to/folder:798
+#5  0x7f621f8d87fd in __qs_scf_MOD_scf
+	at /path/to/folder:345
+#6  0x7f621f299e01 in __qs_energy_MOD_qs_energies
+	at /path/to/folder:149
+#6  0x7faf504e3e01 in __qs_energy_MOD_qs_energies
+	at /path/to/folder:149
+#7  0x7f621f30bc0f in qs_forces
+	at /path/to/folder:222
+#7  0x7faf50555c0f in qs_forces
+	at /path/to/folder:222
+#8  0x7f621e4d818e in __force_env_methods_MOD_force_env_calc_energy_force
+	at /path/to/folder:288
+#8  0x7faf4f72218e in __force_env_methods_MOD_force_env_calc_energy_force
+	at /path/to/folder:288
+#9  0x7f62214bbf76 in cp2k_run
+	at /path/to/folder:348
+#10  0x7f62214bda04 in __cp2k_runs_MOD_run_input
+	at /path/to/folder:969
+#9  0x7faf52705f76 in cp2k_run
+	at /path/to/folder:348
+#10  0x7faf52707a04 in __cp2k_runs_MOD_run_input
+	at /path/to/folder:969
+#11  0x4041c3 in cp2k
+	at /path/to/folder:408
+#12  0x4022ee in main
+	at /path/to/folder:44
+#11  0x4041c3 in cp2k
+	at /path/to/folder:408
+#12  0x4022ee in main
+	at /path/to/folder:44
+--------------------------------------------------------------------------
+prterun noticed that process rank 1 with PID 51793 on node node exited on
+signal 11 (Segmentation fault).
+--------------------------------------------------------------------------

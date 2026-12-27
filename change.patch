@@ -1,0 +1,100 @@
+From f2db2903a6639b16d5f31aa7b214be415a05fed7 Mon Sep 17 00:00:00 2001
+From: Jan Wilhelm <JWilhelm@users.noreply.github.com>
+Date: Sun, 27 Dec 2026 14:49:48 +0100
+Subject: [PATCH] ROKS: fix crash with Broyden, Pulay, Kerker and multisecant
+ mixing
+
+These mixing methods switch DIIS off, so the DIIS buffer is not allocated, but do_roks_diag used it from the second SCF step on. It now checks skip_diis and sets diis_step to false when DIIS is skipped, as the other diagonalization routines do.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ src/qs_scf_diagonalization.F               |  4 ++-
+ tests/QS/regtest-gpw-3/O2-ROKS-broyden.inp | 41 ++++++++++++++++++++++
+ tests/QS/regtest-gpw-3/TEST_FILES.toml     |  1 +
+ 3 files changed, 45 insertions(+), 1 deletion(-)
+ create mode 100644 tests/QS/regtest-gpw-3/O2-ROKS-broyden.inp
+
+diff --git a/src/qs_scf_diagonalization.F b/src/qs_scf_diagonalization.F
+index b63f15b47f..11654455ca 100644
+--- a/src/qs_scf_diagonalization.F
++++ b/src/qs_scf_diagonalization.F
+@@ -2473,7 +2473,7 @@ CONTAINS
+ 
+       ! Update DIIS buffer and possibly perform DIIS extrapolation step
+ 
+-      IF (scf_env%iter_count > 1) THEN
++      IF (scf_env%iter_count > 1 .AND. .NOT. scf_env%skip_diis) THEN
+          IF (orthogonal_basis) THEN
+             CALL qs_diis_b_step(diis_buffer=scf_env%scf_diis_buffer, &
+                                 mo_array=mos, &
+@@ -2499,6 +2499,8 @@ CONTAINS
+                                 s_matrix=matrix_s, &
+                                 roks=.TRUE.)
+          END IF
++      ELSE
++         diis_step = .FALSE.
+       END IF
+ 
+       IF (diis_step) THEN
+diff --git a/tests/QS/regtest-gpw-3/O2-ROKS-broyden.inp b/tests/QS/regtest-gpw-3/O2-ROKS-broyden.inp
+new file mode 100644
+index 0000000000..bd597e6a3e
+--- /dev/null
++++ b/tests/QS/regtest-gpw-3/O2-ROKS-broyden.inp
+@@ -0,0 +1,41 @@
++&GLOBAL
++  PROJECT O2-ROKS-broyden
++  RUN_TYPE ENERGY
++&END GLOBAL
++
++&FORCE_EVAL
++  METHOD Quickstep
++  &DFT
++    BASIS_SET_FILE_NAME BASIS_SET
++    MULTIPLICITY 3
++    POTENTIAL_FILE_NAME POTENTIAL
++    ROKS
++    &MGRID
++      CUTOFF 200
++    &END MGRID
++    &SCF
++      EPS_SCF 1.0E-7
++      &MIXING
++        ALPHA 0.2
++        METHOD BROYDEN_MIXING
++      &END MIXING
++    &END SCF
++    &XC
++      &XC_FUNCTIONAL PADE
++      &END XC_FUNCTIONAL
++    &END XC
++  &END DFT
++  &SUBSYS
++    &CELL
++      ABC 4.0 4.0 6.0
++    &END CELL
++    &COORD
++      O  0.000000  0.000000  0.608000
++      O  0.000000  0.000000 -0.608000
++    &END COORD
++    &KIND O
++      BASIS_SET DZVP-GTH-PADE
++      POTENTIAL GTH-PADE-q6
++    &END KIND
++  &END SUBSYS
++&END FORCE_EVAL
+diff --git a/tests/QS/regtest-gpw-3/TEST_FILES.toml b/tests/QS/regtest-gpw-3/TEST_FILES.toml
+index 1b29ae5245..39ea215a07 100644
+--- a/tests/QS/regtest-gpw-3/TEST_FILES.toml
++++ b/tests/QS/regtest-gpw-3/TEST_FILES.toml
+@@ -65,6 +65,7 @@
+ "H-ROKS.inp"                     = [{matcher = "E_total", tol = 4e-14, ref = -0.47437344090953}]
+ "N-ROKS.inp"                     = [{matcher = "E_total", tol = 2e-13, ref = -9.72861898606710}]
+ "O2-ROKS.inp"                    = [{matcher = "E_total", tol = 1.0E-14, ref = -31.86289251571834}]
++"O2-ROKS-broyden.inp"            = [{matcher = "E_total", tol = 1.0E-10, ref = -31.84985737837150}]
+ # Onsager Model
+ "H+solv1.inp"                    = [{matcher = "E_total", tol = 3e-12, ref = -0.10460403923644}]
+ "H2O-solv.inp"                   = [{matcher = "E_total", tol = 2e-12, ref = -14.76967241863849}]
+-- 
+2.52.0
+
