@@ -14,6 +14,10 @@ Five systems with unpaired electrons: O₂ (triplet), NO₂ (doublet), CH₂ (tr
 
 ## Result
 
+![SCF convergence of ROKS for the F+ centre in MgO](MgO_convergence.png)
+
+ROKS for the F⁺ centre in MgO (`plot_MgO_convergence.py`).
+
 [table_all_cases.md](table_all_cases.md): without the change 19 of 20 runs with the four mixing methods crash and with the change all 19 converge. The 20th (multisecant mixing with GAPW) is not implemented in CP2K and stops with a message in both versions. The five `direct_eps_diis` runs crash without and converge with the change. All final energies (`ENERGY| Total FORCE_EVAL`) agree with DIIS within 1E-6 meV; the orbital transformation gives the same energy within 1E-4 meV.
 
 The energies in the lines `Total energy:` of the last SCF step differ from DIIS by up to 0.5 meV, because the last mixed density is not yet the converged one; the final energy does not have this error.
