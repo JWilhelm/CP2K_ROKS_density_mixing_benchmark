@@ -16,7 +16,7 @@ def convergence(folder):
 
 
 fig, ax = plt.subplots(figsize=(5.2, 3.4), constrained_layout=True)
-for folder, label, color in (("ref_diis/before", "DIIS (worked before)", "black"), ("broyden/after", "Broyden", "tab:blue"),
+for folder, label, color in (("ref_diis/before", "DIRECT_P_MIXING with DIIS", "black"), ("broyden/after", "Broyden", "tab:blue"),
                              ("pulay/after", "Pulay", "tab:green"), ("multisecant/after", "Multisecant", "tab:purple"),
                              ("kerker/after", "Kerker", "tab:orange")):
     values = convergence(folder)
